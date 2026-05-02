@@ -16,8 +16,8 @@
 
 namespace lms\feature\login\endpoint;
 
-require_once "/vendor/autoload.php";
-require_once "src/db/lms.php";
+require_once __DIR__ . "/../../../vendor/autoload.php";
+require_once __DIR__ . "/../../../src/db/lms.php";
 
 use lms\feature\login\LoginHandler;
 use lms\feature\login\LoginResult;
