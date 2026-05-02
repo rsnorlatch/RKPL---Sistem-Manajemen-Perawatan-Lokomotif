@@ -1,4 +1,5 @@
 <?php
+session_start();
 if (!$_SESSION['user']) {
   header("Location: ./front-end/sign_up.php");
 }
@@ -12,4 +13,3 @@ if (isset($_SESSION['user_is_driver'])) {
 } else {
   echo "idk how you got here";
 }
-
