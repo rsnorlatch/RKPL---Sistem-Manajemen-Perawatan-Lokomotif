@@ -29,7 +29,7 @@
     }
     ?>
 
-    <form class="form" action="/endpoints/login/login.php" method="POST">
+    <form class="form" action="/public/endpoints/login/login.php" method="POST">
       <input type="text" name="username" placeholder="Username" autocomplete="username" required />
       <input type="password" name="password" placeholder="Password" autocomplete="current-password" required />
       <a href="reset_password.php" class="link-reset">Reset Password</a>
