@@ -28,7 +28,7 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `accepted_call` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `call_id` int(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -49,7 +49,7 @@ INSERT INTO `accepted_call` (`id`, `call_id`) VALUES
 --
 
 CREATE TABLE `calling` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `driver_id` int(255) DEFAULT NULL,
   `call_time` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -71,7 +71,7 @@ INSERT INTO `calling` (`id`, `driver_id`, `call_time`) VALUES
 --
 
 CREATE TABLE `central_office` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `username` text DEFAULT NULL,
   `email` text DEFAULT NULL,
   `password` text DEFAULT NULL
@@ -91,7 +91,7 @@ INSERT INTO `central_office` (`id`, `username`, `email`, `password`) VALUES
 --
 
 CREATE TABLE `central_office_preference` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `user_id` int(255) DEFAULT NULL,
   `theme` enum('Light','Dark') DEFAULT NULL,
   `language` enum('Indonesia','English') DEFAULT NULL
@@ -111,7 +111,7 @@ INSERT INTO `central_office_preference` (`id`, `user_id`, `theme`, `language`) V
 --
 
 CREATE TABLE `confirmation_finish` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `driver_id` int(255) NOT NULL,
   `calling_id` int(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -131,7 +131,7 @@ INSERT INTO `confirmation_finish` (`id`, `driver_id`, `calling_id`) VALUES
 --
 
 CREATE TABLE `confirmation_problem` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `driver_id` int(255) NOT NULL,
   `calling_id` int(255) NOT NULL,
   `problem` text DEFAULT NULL
@@ -152,7 +152,7 @@ INSERT INTO `confirmation_problem` (`id`, `driver_id`, `calling_id`, `problem`) 
 --
 
 CREATE TABLE `driver` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `username` text DEFAULT NULL,
   `email` text DEFAULT NULL,
   `password` text DEFAULT NULL
@@ -176,7 +176,7 @@ INSERT INTO `driver` (`id`, `username`, `email`, `password`) VALUES
 --
 
 CREATE TABLE `driver_preference` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `user_id` int(255) DEFAULT NULL,
   `theme` enum('Light','Dark') DEFAULT NULL,
   `language` enum('Indonesia','English') DEFAULT NULL
@@ -200,7 +200,7 @@ INSERT INTO `driver_preference` (`id`, `user_id`, `theme`, `language`) VALUES
 --
 
 CREATE TABLE `locomotive` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `driver_id` int(255) NOT NULL,
   `model` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -219,7 +219,7 @@ INSERT INTO `locomotive` (`id`, `driver_id`, `model`) VALUES
 --
 
 CREATE TABLE `maintainer` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `username` text DEFAULT NULL,
   `email` text DEFAULT NULL,
   `password` text DEFAULT NULL
@@ -239,7 +239,7 @@ INSERT INTO `maintainer` (`id`, `username`, `email`, `password`) VALUES
 --
 
 CREATE TABLE `maintainer_preference` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `user_id` int(255) DEFAULT NULL,
   `theme` enum('Light','Dark') DEFAULT NULL,
   `language` enum('Indonesia','English') DEFAULT NULL
@@ -259,7 +259,7 @@ INSERT INTO `maintainer_preference` (`id`, `user_id`, `theme`, `language`) VALUE
 --
 
 CREATE TABLE `maintenance_schedule` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `start` datetime DEFAULT NULL,
   `end` datetime DEFAULT NULL,
   `locomotive_id` int(255) NOT NULL
@@ -281,7 +281,7 @@ INSERT INTO `maintenance_schedule` (`id`, `start`, `end`, `locomotive_id`) VALUE
 --
 
 CREATE TABLE `maintenance_unit` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `sequence_number` int(255) DEFAULT NULL,
   `unit_name` text NOT NULL,
   `unit_description` text NOT NULL,
@@ -303,7 +303,7 @@ INSERT INTO `maintenance_unit` (`id`, `sequence_number`, `unit_name`, `unit_desc
 --
 
 CREATE TABLE `notification_balaiyasa` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `message` text NOT NULL,
   `created_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -315,7 +315,7 @@ CREATE TABLE `notification_balaiyasa` (
 --
 
 CREATE TABLE `onsite_locomotive` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `locomotive_id` int(255) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -333,7 +333,7 @@ INSERT INTO `onsite_locomotive` (`id`, `locomotive_id`) VALUES
 --
 
 CREATE TABLE `rejected_call` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `call_id` int(255) DEFAULT NULL,
   `reason` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
@@ -345,7 +345,7 @@ CREATE TABLE `rejected_call` (
 --
 
 CREATE TABLE `send_request` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `locomotive_id` int(255) DEFAULT NULL,
   `destination_id` int(255) DEFAULT NULL,
   `request_time` datetime DEFAULT NULL
@@ -380,7 +380,7 @@ INSERT INTO `send_request` (`id`, `locomotive_id`, `destination_id`, `request_ti
 --
 
 CREATE TABLE `stop` (
-  `id` int(255) NOT NULL,
+  `id` int(255) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   `name` text DEFAULT NULL,
   `x` float DEFAULT NULL,
   `y` float DEFAULT NULL

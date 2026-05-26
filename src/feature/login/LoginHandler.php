@@ -3,6 +3,7 @@
 namespace lms\feature\login;
 
 require_once __DIR__ . "../../../../vendor/autoload.php";
+require_once __DIR__ . "/../../bootstrap/session_bootstrap.php";
 
 use lms\feature\login\InMemoryLoginHandlerBuilder;
 use lms\feature\setting\entities\IUserPreferenceRepository;
@@ -66,8 +67,9 @@ class LoginHandler
         if ($target_user == null)
             return LoginResult::UsernameOrPasswordIncorrect;
 
-        session_start();
-        $_SESSION['user_id'] = array_shift(array_values($target_user))->id;
+
+        $target_user = array_values($target_user);
+        $_SESSION['user_id'] = array_shift($target_user)->id;
         $_SESSION['user'] = $username;
         $_SESSION['is_logged_in'] = true;
 

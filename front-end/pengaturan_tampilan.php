@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <?php
+
 use lms\feature\setting\ThemeQuery;
 use lms\feature\setting\ThemeVariant;
 use lms\feature\setting\GetCurrentLanguageHandler;
@@ -10,8 +11,8 @@ use lms\feature\signup\persistence\MySqlCentralOfficeRepository;
 use lms\feature\setting\persistence\RolePreference;
 
 require_once __DIR__ . "/../vendor/autoload.php";
+require_once __DIR__ . "/../src/bootstrap/session_bootstrap.php";
 
-session_start();
 if (empty($_SESSION['is_logged_in'])) {
   header('Location: login.php');
   exit;
@@ -62,17 +63,22 @@ $ui = $lang === 'en' ? [
 ];
 ?>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tampilan – LMS PT KAI</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styling_feature/pengaturan.css" />
-  <link rel="stylesheet" href="../styling_feature/style_dark.css"/>
+  <link rel="stylesheet" href="../styling_feature/style_dark.css" />
 
-  <script>if ('<?= $theme ?>' === 'night') document.documentElement.classList.add('dark');</script>
+  <script>
+    if ('<?= $theme ?>' === 'night') document.documentElement.classList.add('dark');
+  </script>
   <style>
-    .dark-init body { background: #121212 !important; }
+    .dark-init body {
+      background: #121212 !important;
+    }
   </style>
 </head>
 
@@ -158,4 +164,5 @@ $ui = $lang === 'en' ? [
   </script>
 
 </body>
+
 </html>

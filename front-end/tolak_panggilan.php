@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . "/../src/bootstrap/session_bootstrap.php";
 $theme = $_SESSION['theme'] ?? 'day';
 require_once __DIR__ . '/../src/db/lms.php';
 

@@ -2,12 +2,13 @@
 
 namespace lms\feature\signup\persistence;
 
+require_once __DIR__ . "/../../../../vendor/autoload.php";
+require_once __DIR__ . "/../../../db/lms.php";
+
 use lms\feature\signup\entities\Driver;
 use MySqli;
 use lms\feature\signup\entities\IDriverRepository;
 
-require_once __DIR__ . "../../../../../vendor/autoload.php";
-require_once __DIR__ . "../../../../../src/db/lms.php";
 
 class MySqlDriverRepository implements IDriverRepository
 {
@@ -91,4 +92,3 @@ class MySqlDriverRepository implements IDriverRepository
         $stmt->execute();
     }
 }
-

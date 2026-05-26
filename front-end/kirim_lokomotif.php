@@ -1,7 +1,7 @@
 <?php
-session_start();
-$theme = $_SESSION['theme'] ?? 'day';
+require_once __DIR__ . "/../src/bootstrap/session_bootstrap.php";
 require_once __DIR__ . '/../src/db/lms.php';
+$theme = $_SESSION['theme'] ?? 'day';
 
 $loco_id = isset($_GET['loco_id']) ? (int)$_GET['loco_id'] : 0;
 $model   = isset($_GET['model'])   ? htmlspecialchars($_GET['model']) : '-';
@@ -33,11 +33,13 @@ if ($stmt) {
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <link rel="stylesheet" href="../styling_feature/kirim_lokomotif.css">
-  <link rel="stylesheet" href="../styling_feature/style_dark.css"/>
+    <link rel="stylesheet" href="../styling_feature/style_dark.css" />
 </head>
 
 <body>
-<script>if ('<?= $theme ?>' === 'night') document.body.classList.add('dark');</script>
+    <script>
+        if ('<?= $theme ?>' === 'night') document.body.classList.add('dark');
+    </script>
 
     <div class="shell">
         <!-- Top Bar -->

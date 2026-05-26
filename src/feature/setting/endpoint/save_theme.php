@@ -13,8 +13,7 @@ use Exception;
 
 require_once __DIR__ . "/../../../../vendor/autoload.php";
 require_once __DIR__ . "/../../../db/lms.php";
-
-session_start();
+require_once __DIR__ . "/../../../bootstrap/session_bootstrap.php";
 
 $theme = $_POST["theme"];
 
@@ -37,3 +36,4 @@ else throw new Exception("invalid theme");
 $_SESSION["theme"] = $theme;
 
 header("Location: ../../../../front-end/pengaturan_tampilan.php?status=saved");
+

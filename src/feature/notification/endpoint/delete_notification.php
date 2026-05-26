@@ -1,6 +1,6 @@
 <!-- Menghapus beberapa notifikasi tertentu Balai Yasa -->
 <?php
-session_start();
+require_once __DIR__ . "/../../../bootstrap/session_bootstrap.php";
 require_once __DIR__ . '/../../../db/lms.php';
 
 if (isset($_POST['id'])) {
@@ -12,3 +12,4 @@ if (isset($_POST['id'])) {
 }
 header("Location: ../../../../front-end/notifikasi_balaiyasa.php?status=deleted");
 exit;
+

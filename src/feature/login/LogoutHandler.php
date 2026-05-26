@@ -6,8 +6,8 @@ class LogoutHandler
 {
     function handle()
     {
-        session_start();
-        session_destroy();
+        session_unset();
         header("Location: ../../../../front-end/login.php");
+        exit;
     }
 }

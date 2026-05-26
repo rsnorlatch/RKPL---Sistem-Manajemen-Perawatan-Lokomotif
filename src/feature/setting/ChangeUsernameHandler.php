@@ -2,6 +2,8 @@
 
 namespace lms\feature\setting;
 
+require_once __DIR__ . "/../../bootstrap/session_bootstrap.php";
+
 use lms\feature\signup\entities\IUserRepository;
 
 class ChangeUsernameHandler
@@ -22,7 +24,6 @@ class ChangeUsernameHandler
         }
 
         $this->users->update($user->id, $new, $user->email, $user->password);
-        session_start();
         $_SESSION['user'] = $new;
 
         return ChangeUsernameResult::Success;

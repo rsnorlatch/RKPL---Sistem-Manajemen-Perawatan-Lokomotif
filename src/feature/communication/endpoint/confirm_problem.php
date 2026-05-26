@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . "/../../../bootstrap/session_bootstrap.php";
 require_once __DIR__ . '/../../../db/lms.php';
 
 if (!isset($_POST['call_id']) || empty(trim($_POST['problem'] ?? ''))) {
@@ -38,3 +38,4 @@ $notif->close();
 
 header("Location: ../../../../front-end/konfirmasi.php?status=success");
 exit;
+

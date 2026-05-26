@@ -4,6 +4,7 @@ namespace lms\feature\setting\endpoint;
 
 require_once __DIR__ . "/../../../db/lms.php";
 require_once __DIR__ . "/../../../../vendor/autoload.php";
+require_once __DIR__ . "/../../../bootstrap/session_bootstrap.php";
 
 use lms\feature\setting\ChangePasswordHandler;
 use lms\feature\setting\ChangePasswordResult;
@@ -16,7 +17,6 @@ $old_password = $_POST['old_password'];
 $new_password = $_POST['new_password'];
 $confirm_password = $_POST['confirm_password'];
 
-session_start();
 $user =
     (isset($_SESSION['user_is_driver']) ? new MySqlDriverRepository($db)
         : (isset($_SESSION['user_is_maintainer']) ? new MySqlMaintainerRepository($db)

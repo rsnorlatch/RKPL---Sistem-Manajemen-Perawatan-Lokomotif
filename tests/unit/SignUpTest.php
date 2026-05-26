@@ -14,6 +14,7 @@ use lms\feature\signup\entities\Maintainer;
 use lms\feature\signup\persistence\InMemoryCentralOfficeRepository;
 use lms\feature\signup\persistence\InMemoryMaintainerRepository;
 use lms\feature\signup\SignUpHandler;
+use lms\feature\signup\SignUpResult;
 
 final class SignUpTest extends TestCase
 {
@@ -59,5 +60,24 @@ final class SignUpTest extends TestCase
         $handler->handle("username", "email", "password");
 
         $this->assertEquals([new DriverPreference(1, $driver_id, ThemeVariant::Light, LanguageVariant::Indonesia)], $preference->getAll());
+    }
+
+    public function testCreatingTwoAccount_ShouldStoreTheNewAccountInDb()
+    {
+        $driver = new InMemoryDriverRepository([]);
+        $preference = new InMemoryUserPreferenceRepository([]);
+
+        $handler = new SignUpHandler($driver, $preference);
+
+        $status1 = $handler->handle("username1", "email", "password");
+        $status2 = $handler->handle("username2", "email", "password");
+
+        $this->assertEquals(SignUpResult::Success, $status1);
+        $this->assertEquals(SignUpResult::Success, $status2);
+
+        $this->assertEquals([
+            new Driver(1, "username1", "email", "password"),
+            new Driver(2, "username2", "email", "password")
+        ], $driver->getAll());
     }
 }

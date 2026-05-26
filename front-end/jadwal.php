@@ -1,5 +1,5 @@
 <?php
-session_start();
+require_once __DIR__ . "/../src/bootstrap/session_bootstrap.php";
 $theme = $_SESSION['theme'] ?? 'day';
 ?>
 
@@ -12,11 +12,13 @@ $theme = $_SESSION['theme'] ?? 'day';
   <title>Jadwal Perawatan – LMS PT KAI</title>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styling_feature/jadwal.css" />
-  <link rel="stylesheet" href="../styling_feature/style_dark.css"/>
+  <link rel="stylesheet" href="../styling_feature/style_dark.css" />
 </head>
 
 <body>
-<script>if ('<?= $theme ?>' === 'night') document.body.classList.add('dark');</script>
+  <script>
+    if ('<?= $theme ?>' === 'night') document.body.classList.add('dark');
+  </script>
 
   <div class="shell">
 

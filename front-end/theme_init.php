@@ -1,7 +1,5 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . "/../src/bootstrap/session_bootstrap.php";
 
 // Default
 $theme = $_SESSION['theme'] ?? 'Light';
@@ -11,7 +9,9 @@ $lang  = $_SESSION['language'] ?? 'Indonesia';
 $bodyClass = ($theme === 'Dark') ? 'dark' : '';
 
 // Fungsi bantuan label bilingual
-function __($indonesia, $english) {
+function __($indonesia, $english)
+{
     global $lang;
     return ($lang === 'English') ? $english : $indonesia;
 }
+

@@ -45,5 +45,7 @@ class SignUpHandler
                 : new CentralOfficePreference($this->_preferences->count() + 1, $new_id, ThemeVariant::Light, LanguageVariant::Indonesia));
 
         $this->_preferences->insert($preference);
+
+        return SignUpResult::Success;
     }
 }

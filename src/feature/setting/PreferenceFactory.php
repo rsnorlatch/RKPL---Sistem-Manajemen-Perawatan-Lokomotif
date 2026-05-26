@@ -13,6 +13,7 @@ use lms\feature\setting\ThemeQuery;
 use mysqli;
 
 require_once __DIR__ . "/../../../vendor/autoload.php";
+require_once __DIR__ . "/../../bootstrap/session_bootstrap.php";
 
 class PreferenceFactory
 {
@@ -37,7 +38,6 @@ class PreferenceFactory
 
     public static function CreateLanguageQuery(mysqli $db)
     {
-        session_start();
         if (!empty($_SESSION['user_is_driver']))         $role = 'driver';
         elseif (!empty($_SESSION['user_is_maintainer']))  $role = 'maintainer';
         else                                              $role = 'central_office';

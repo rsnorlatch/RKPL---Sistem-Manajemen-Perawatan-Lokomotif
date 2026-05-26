@@ -4,6 +4,7 @@ namespace lms\feature\setting\endpoint;
 
 require_once __DIR__ . "/../..//../db/lms.php";
 require_once __DIR__ . "/../../../../vendor/autoload.php";
+require_once __DIR__ . "/../../../bootstrap/session_bootstrap.php";
 
 use lms\feature\setting\ChangeLanguagehandler;
 use lms\feature\setting\LanguageVariant;
@@ -13,7 +14,6 @@ use lms\feature\signup\persistence\MySqlCentralOfficeRepository;
 use lms\feature\signup\persistence\MySqlDriverRepository;
 use lms\feature\signup\persistence\MySqlMaintainerRepository;
 
-session_start();
 
 $lang = $_POST["lang"];
 
