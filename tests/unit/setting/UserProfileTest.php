@@ -74,9 +74,9 @@ final class UserProfileTest extends TestCase
         $maintainer->insert(1, "old_username", "email", "pass");
         $handler = new ChangeUsernameHandler($maintainer);
 
-        $handler->handle("old_username", "new_username");
+        $status = $handler->handle("old_username", "new_username");
 
-        session_start();
-        $this->assertEquals("new_username", $_SESSION['user']);
+        $this->assertEquals(ChangeUsernameResult::Success, $status);
+        $this->assertEquals("new_username", $maintainer->get(1)->name);
     }
 }

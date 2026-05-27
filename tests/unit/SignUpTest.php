@@ -69,15 +69,29 @@ final class SignUpTest extends TestCase
 
         $handler = new SignUpHandler($driver, $preference);
 
-        $status1 = $handler->handle("username1", "email", "password");
-        $status2 = $handler->handle("username2", "email", "password");
+        $status1 = $handler->handle("username1", "email1", "password");
+        $status2 = $handler->handle("username2", "email2", "password");
 
         $this->assertEquals(SignUpResult::Success, $status1);
         $this->assertEquals(SignUpResult::Success, $status2);
 
         $this->assertEquals([
-            new Driver(1, "username1", "email", "password"),
-            new Driver(2, "username2", "email", "password")
+            new Driver(1, "username1", "email1", "password"),
+            new Driver(2, "username2", "email2", "password")
         ], $driver->getAll());
+    }
+
+    public function testCreatingTwoAccount_ShouldCreateAPreferenceData()
+    {
+        $this->markTestSkipped();
+        $driver = new InMemoryDriverRepository([]);
+        $preference = new InMemoryUserPreferenceRepository([]);
+        $handler = new SignUpHandler($driver, $preference);
+
+        $driver_id = $driver->count() + 1;
+        $handler->handle("username1", "email1", "password");
+        $handler->handle("username2", "email2", "password");
+
+        $this->assertEquals([new DriverPreference(1, $driver_id, ThemeVariant::Light, LanguageVariant::Indonesia)], $preference->getAll());
     }
 }

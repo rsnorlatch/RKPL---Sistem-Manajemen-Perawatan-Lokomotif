@@ -8,10 +8,13 @@ use lms\feature\setting\entities\IUserPreferenceRepository;
 use lms\feature\setting\entities\MaintainerPreference;
 use lms\feature\setting\LanguageVariant;
 use lms\feature\setting\ThemeVariant;
+use lms\feature\signup\entities\CentralOffice;
 use lms\feature\signup\entities\Driver;
 use lms\feature\signup\entities\IUserRepository;
 use lms\feature\signup\entities\Maintainer;
 use lms\feature\signup\entities\User;
+
+use Exception;
 
 class SignUpHandler
 {
@@ -38,11 +41,30 @@ class SignUpHandler
 
         $this->_users->insert($new_id, $username, $email, $password);
 
-        $user_type = $this->_users->get($new_id);
-        $preference = $user_type::class == Driver::class ?
-            new DriverPreference($this->_preferences->count() + 1, $new_id, ThemeVariant::Light, LanguageVariant::Indonesia)
-            : ($user_type::class == Maintainer::class ? new MaintainerPreference($this->_preferences->count() + 1, $new_id, ThemeVariant::Light, LanguageVariant::Indonesia)
-                : new CentralOfficePreference($this->_preferences->count() + 1, $new_id, ThemeVariant::Light, LanguageVariant::Indonesia));
+        $user_type = $this->_users->get($new_id)::class;
+
+        $preference = null;
+
+        switch ($user_type) {
+            case Driver::class:
+                $preference = new DriverPreference($this->_preferences->count() + 1, $new_id, ThemeVariant::Light, LanguageVariant::Indonesia);
+                break;
+
+            case Maintainer::class:
+                $preference = new MaintainerPreference($this->_preferences->count() + 1, $new_id, ThemeVariant::Light, LanguageVariant::Indonesia);
+                break;
+
+            case CentralOffice::class:
+                $preference = new CentralOfficePreference($this->_preferences->count() + 1, $new_id, ThemeVariant::Light, LanguageVariant::Indonesia);
+                break;
+
+            default:
+                throw new Exception("cannot create preference: class is neither driver, maintainer, nor centraloffice. You have reached impossible state");
+        }
+
+        if ($preference == null) {
+            throw new Exception("preference is null");
+        }
 
         $this->_preferences->insert($preference);
 

@@ -27,7 +27,7 @@ class InMemoryMaintainerRepository implements IMaintainerRepository
         array_push($this->maintainer, new Maintainer($id, $username, $email, $password));
     }
 
-    public function get(int $id)
+    public function get(int $id): Maintainer | null
     {
         return $this->maintainer[$id - 1] ?? null;
     }
