@@ -33,8 +33,8 @@ class MySqlDriverRepository implements IDriverRepository
 
     public function insert(int $id, string $username, string $email, string $password): void
     {
-        $stmt = $this->db->prepare("INSERT INTO driver (id, username, email, password) VALUES (?, ?, ?, ?)");
-        $stmt->bind_param("isss", $id, $username, $email, $password);
+        $stmt = $this->db->prepare("INSERT INTO driver (username, email, password) VALUES (?, ?, ?)");
+        $stmt->bind_param("sss", $username, $email, $password);
         $stmt->execute();
     }
 
