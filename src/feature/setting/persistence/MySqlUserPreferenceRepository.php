@@ -44,13 +44,13 @@ class MySqlUserPreferenceRepository implements IUserPreferenceRepository
 
     public function insert(UserPreference $preference): void
     {
-        $stmt = $this->db->prepare("INSERT INTO {$this->preference_role->value} (id, user_id, theme, language) VALUES (?, ?, ?, ?)");
+        $stmt = $this->db->prepare("INSERT INTO {$this->preference_role->value} (user_id, theme, language) VALUES (?, ?, ?)");
 
         // this operation exists because you cannot pass enum's value directly as it is a readonly values 
         // while the bind param requires a non-readonly values
         $theme_string = "" . $preference->theme->value;
         $language_string = "" . $preference->language->value;
-        $stmt->bind_param("iiss", $preference->id, $preference->user_id, $theme_string, $language_string);
+        $stmt->bind_param("iss", $preference->user_id, $theme_string, $language_string);
         $stmt->execute();
     }
 
