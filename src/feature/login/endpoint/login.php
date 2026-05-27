@@ -19,23 +19,23 @@ $result = $handler->handle($username, $password);
 
 switch ($result) {
     case LoginResult::DriverLoginSuccess:
-        header("Location: /front-end/dashboard_masinis.php");
+        header("Location: ../../../../front-end/dashboard_masinis.php");
         exit;
         break;
     case LoginResult::MaintainerLoginSuccess:
-        header("Location: /front-end/dashboard_timbalaiyasa.php");
+        header("Location: ../../../../front-end/dashboard_timbalaiyasa.php");
         exit;
         break;
     case LoginResult::CentralOfficeLoginSuccess:
-        header("Location: /front-end/dashboard_kantorpusat.php");
+        header("Location: ../../../../front-end/dashboard_kantorpusat.php");
         exit;
         break;
     case LoginResult::UsernameOrPasswordIncorrect:
-        header("Location: /front-end/login.php?status=incorrect_credential");
+        header("Location: ../../../../front-end/login.php?status=incorrect_credential");
         exit;
         break;
     case LoginResult::UserNotFound:
-        header("Location: /front-end/login.php?status=user_not_found");
+        header("Location: ../../../../front-end/login.php?status=user_not_found");
         exit;
         break;
 }
