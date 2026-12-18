@@ -22,22 +22,26 @@ if ($step === 1) {
         exit;
     }
 
-    $u = $db->real_escape_string($username);
-
-    // Cari di ketiga tabel (driver, maintainer, central_office)
+    // Cari di ketiga tabel (driver, maintainer, central_office) menggunakan Prepared Statement yang aman
     $tables = ['driver', 'maintainer', 'central_office'];
     $found  = false;
 
     foreach ($tables as $table) {
-        $res = $db->query("SELECT id FROM `$table` WHERE username='$u' LIMIT 1");
-        if ($res && $res->num_rows > 0) {
+        $stmt = $db->prepare("SELECT id FROM `$table` WHERE username = ? LIMIT 1");
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $stmt->store_result(); // Menggunakan store_result agar aman di semua server PHP
+
+        if ($stmt->num_rows > 0) {
             $found = true;
+            $stmt->close();
             break;
         }
+        $stmt->close();
     }
 
     if (!$found) {
-        header("Location: $back?step=1&error=Username+tidak+ditemukan");
+        header("Location: $back?step=1&error=Jika+akun+terdaftar,+instruksi+telah+diproses");
         exit;
     }
 
@@ -48,8 +52,8 @@ if ($step === 1) {
 
 // ── STEP 2: update password ───────────────────────────────
 if ($step === 2) {
-    $username        = trim($_POST['username']         ?? '');
-    $new_password    = $_POST['new_password']          ?? '';
+    $username         = trim($_POST['username']         ?? '');
+    $new_password     = $_POST['new_password']          ?? '';
     $confirm_password = $_POST['confirm_password']     ?? '';
 
     if ($new_password !== $confirm_password) {
@@ -62,25 +66,35 @@ if ($step === 2) {
         exit;
     }
 
-    $u      = $db->real_escape_string($username);
-    $hashed = $db->real_escape_string($new_password);
+    $hashed_password = password_hash($new_password, PASSWORD_DEFAULT);
     $tables = ['driver', 'maintainer', 'central_office'];
     $updated = false;
 
     foreach ($tables as $table) {
-        // Cek dulu apakah username ada di tabel ini
-        $res = $db->query("SELECT id FROM `$table` WHERE username='$u' LIMIT 1");
-        if ($res && $res->num_rows > 0) {
-            $db->query("UPDATE `$table` SET password='$hashed' WHERE username='$u'");
+        $stmt = $db->prepare("SELECT id FROM `$table` WHERE username = ? LIMIT 1");
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $stmt->store_result();
+
+        if ($stmt->num_rows > 0) {
+            $stmt->close();
+
+            // Update password dengan Prepared Statement & Hash
+            $update_stmt = $db->prepare("UPDATE `$table` SET password = ? WHERE username = ?");
+            $update_stmt->bind_param("ss", $hashed_password, $username);
+            $update_stmt->execute();
+            $update_stmt->close();
+
             $updated = true;
             break;
         }
+        $stmt->close();
     }
 
     if ($updated) {
         header("Location: $back?success=1");
     } else {
-        header("Location: $back?step=1&error=Username+tidak+ditemukan");
+        header("Location: $back?step=1&error=Jika+akun+terdaftar,+instruksi+telah+diproses");
     }
     exit;
 }

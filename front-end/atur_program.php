@@ -125,7 +125,10 @@ $theme = $_SESSION['theme'] ?? 'day';
       // Form edit inline — muncul kalau ada ?edit=id di URL
       if (isset($_GET['edit'])) {
         $edit_id = (int)$_GET['edit'];
-        $row = $db->query("SELECT * FROM maintenance_unit WHERE id = $edit_id")->fetch_assoc();
+        $stmt = $db->prepare("SELECT * FROM maintenance_unit WHERE id = ?");
+        $stmt->bind_param('i', $edit_id);
+        $stmt->execute();
+        $row = $stmt->get_result()->fetch_assoc();
         if ($row):
       ?>
           <div class="card" style="border: 2px solid #2196F3;">
