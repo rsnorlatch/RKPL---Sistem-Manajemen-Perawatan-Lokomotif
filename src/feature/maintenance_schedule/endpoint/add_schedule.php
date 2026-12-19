@@ -22,7 +22,16 @@ $schedule = new MySqlScheduleRepository($db);
 
 $scheduler = new Scheduler($locomotive, $schedule);
 
-$result = $scheduler->add_schedule($locomotive_id, new DateTime($start), new DateTime($end));
+// DEF-08: tanggal tidak valid ditangani, tidak lagi menyebabkan exception
+try {
+    $start_date = new DateTime($start);
+    $end_date = new DateTime($end);
+} catch (\Exception $e) {
+    header("Location: ../../../../front-end/jadwal.php?status=invalid_date");
+    exit;
+}
+
+$result = $scheduler->add_schedule((int)$locomotive_id, $start_date, $end_date);
 
 switch ($result) {
     case ScheduleResult::LocomotiveNotFound:
@@ -31,6 +40,10 @@ switch ($result) {
 
     case ScheduleResult::ScheduleUnavailable:
         header("Location: ../../../../front-end/jadwal.php?status=schedule_unavailable");
+        break;
+
+    case ScheduleResult::InvalidRange:
+        header("Location: ../../../../front-end/jadwal.php?status=invalid_range");
         break;
 
     case ScheduleResult::Success:

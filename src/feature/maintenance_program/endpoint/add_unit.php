@@ -24,6 +24,10 @@ switch ($result) {
         /* echo "Maintenance unit added successfully."; */
         break;
 
+    case MaintenanceProgramEditorResult::InvalidName:
+        echo "Failed to add maintenance unit. Unit name is required.";
+        break;
+
     case MaintenanceProgramEditorResult::UnitNotFound:
         echo "Failed to add maintenance unit. Unit not found.";
         break;
